@@ -234,3 +234,69 @@ a:hover {
     display: none;
   }
 }
+
+/* main layout and post detail styles */
+
+/* main content wrapper layout */
+.main-content {
+  padding: 2rem 1rem;
+  max-width: 720px;
+  margin: 0 auto;
+  min-height: 70vh;
+}
+
+/* back to posts link style */
+.back-link {
+  display: inline-block;
+  padding-left: 0;
+  margin-bottom: 1rem;
+}
+
+/* post detail header metadata container */
+.post-detail-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+/* post detail publication date */
+.post-detail-date {
+  color: #999;
+  font-family: 'Inconsolata', monospace;
+}
+
+/* post detail metadata block */
+.post-detail-info {
+  text-align: right;
+  font-size: 0.85em;
+  color: #999;
+}
+
+/* list of categories */
+.post-detail-categories {
+  margin-bottom: 0.5em;
+}
+
+/* single category item link */
+.post-detail-category-link {
+  color: #999;
+}
+
+/* list of tags */
+.post-detail-tags {
+  /* no extra margins needed */
+}
+
+/* single tag item link */
+.post-detail-tag-link {
+  color: #999;
+}
+
+/* icons spacing */
+.meta-icon {
+  margin-right: 6px;
+}
+

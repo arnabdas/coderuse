@@ -1,61 +1,45 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import { getCollection, render } from 'astro:content';
-import { Button } from 'antd';
+import Layout from "../layouts/Layout.astro";
+import { getCollection, render } from "astro:content";
+import PostMeta from "../components/PostMeta";
 
+// get static paths for all posts in the collection
 export async function getStaticPaths() {
-  const posts = await getCollection('posts');
-  return posts.map(post => ({
+  const posts = await getCollection("posts");
+  return posts.map((post) => ({
     params: { id: post.id },
     props: { post },
   }));
 }
 
+// retrieve post data from astro props
 const { post } = Astro.props;
+
+// render the post content using astro content rendering
 const { Content } = await render(post);
 ---
 
-<Layout 
+<Layout
   title={`${post.data.title} - My Static Blog`}
   description={post.data.summary}
   keywords={post.data.keywords}
   image={post.data.image}
   article={true}
 >
-  <Button type="link" href="/posts" style={{ paddingLeft: 0, marginBottom: '1rem' }}>
+  {/* back to posts index archives page link */}
+  <a href="/posts" class="back-link">
     &larr; Back to posts
-  </Button>
+  </a>
   <article class="content">
+    {/* post main title */}
     <h1>{post.data.title}</h1>
-    <div style={{ color: '#999', marginBottom: '2rem', fontFamily: "'Inconsolata', monospace" }}>
-      {post.data.date ? new Date(post.data.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : ''}
-    </div>
+
+    {/* post metadata details section rendered using react component */}
+    <PostMeta
+      date={post.data.date}
+      categories={post.data.categories}
+      keywords={post.data.keywords}
+    />
     <Content />
-    
-    <div class="post-meta" style={{ marginTop: '3rem', textAlign: 'right', fontSize: '0.85em', color: '#999', borderTop: '1px solid #eee', paddingTop: '1rem' }}>
-      {post.data.categories && post.data.categories.length > 0 && (
-        <div class="post-categories" style={{ marginBottom: '0.5em' }}>
-          <i class="fa fa-folder" style={{ marginRight: '6px' }}></i>
-          {post.data.categories.map((cat, i) => (
-            <span>
-              <a href={`/categories/${cat}`} style={{ color: '#999' }}>{cat}</a>
-              {i < post.data.categories.length - 1 ? ' > ' : ''}
-            </span>
-          ))}
-        </div>
-      )}
-      
-      {post.data.keywords && post.data.keywords.length > 0 && (
-        <div class="post-tags">
-          <i class="fa fa-tag" style={{ marginRight: '6px' }}></i>
-          {post.data.keywords.map((tag, i) => (
-            <span>
-              <a href={`/tags/${tag}`} style={{ color: '#999' }}>#{tag}</a>
-              {i < post.data.keywords.length - 1 ? ' / ' : ''}
-            </span>
-          ))}
-        </div>
-      )}
-    </div>
   </article>
 </Layout>

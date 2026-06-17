@@ -19,7 +19,7 @@ const {
   article = false 
 } = Astro.props;
 
-// Ensure absolute URL for social images
+// ensure absolute url for social images
 const canonicalURL = new URL(Astro.url.pathname, siteConfig.url);
 const socialImageURL = new URL(image, siteConfig.url);
 const keywordsString = Array.isArray(keywords) ? keywords.join(', ') : keywords;
@@ -33,15 +33,15 @@ const keywordsString = Array.isArray(keywords) ? keywords.join(', ') : keywords;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
     
-    <!-- Primary Meta Tags -->
+    <!-- primary meta tags -->
     <title>{title}</title>
     <meta name="title" content={title} />
     <meta name="description" content={description} />
     {keywordsString && <meta name="keywords" content={keywordsString} />}
     <link rel="canonical" href={canonicalURL} />
 
-    <!-- Open Graph / Facebook / WhatsApp / Instagram -->
-    <!-- Recommended Image Size: 1200 x 630 pixels -->
+    <!-- open graph / facebook / whatsapp / instagram -->
+    <!-- recommended image size: 1200 x 630 pixels -->
     <meta property="og:type" content={article ? 'article' : 'website'} />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={title} />
@@ -49,19 +49,19 @@ const keywordsString = Array.isArray(keywords) ? keywords.join(', ') : keywords;
     <meta property="og:image" content={socialImageURL} />
     <meta property="og:site_name" content={siteConfig.name} />
 
-    <!-- Twitter -->
-    <!-- Recommended Image Size: 1200 x 630 pixels -->
+    <!-- twitter -->
+    <!-- recommended image size: 1200 x 630 pixels -->
     <meta property="twitter:card" content="summary_large_image" />
     <meta property="twitter:url" content={canonicalURL} />
     <meta property="twitter:title" content={title} />
     <meta property="twitter:description" content={description} />
     <meta property="twitter:image" content={socialImageURL} />
-    <!-- Font Awesome -->
+    <!-- font awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
   </head>
   <body>
     <Header client:load />
-    <main style="padding: 2rem 1rem; max-width: 720px; margin: 0 auto; min-height: 70vh;">
+    <main class="main-content">
       <slot />
     </main>
 

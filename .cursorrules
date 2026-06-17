@@ -1,0 +1,6 @@
+# gemini development rules
+
+- use css classes as much as possible instead of writing inline styles or inline classes.
+- create components in react, instead of writing long markup in .astro or .mdoc files.
+- write comments as much as possible.
+- write comments in all lower case letters.
