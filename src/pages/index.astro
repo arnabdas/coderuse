@@ -1,0 +1,32 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getEntry, render } from 'astro:content';
+import { Typography, Card } from 'antd';
+
+const { Title, Paragraph } = Typography;
+
+// fetch landing page content. It might not exist if not created yet in Keystatic.
+const landingPage = await getEntry('landing', 'index');
+const { Content } = landingPage ? await render(landingPage) : { Content: null };
+---
+
+<Layout title="Home - My Static Blog">
+  <Card style={{ marginTop: '2rem' }}>
+    {landingPage ? (
+      <>
+        <Title>{landingPage.data.headline}</Title>
+        <Title level={3} type="secondary">{landingPage.data.subheadline}</Title>
+        <div class="content">
+          {Content ? <Content /> : null}
+        </div>
+      </>
+    ) : (
+      <>
+        <Title>Welcome to My Static Blog</Title>
+        <Paragraph>
+          This is the default landing page. Please go to the <a href="/keystatic">Admin UI</a> to create the Landing Page content.
+        </Paragraph>
+      </>
+    )}
+  </Card>
+</Layout>

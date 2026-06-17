@@ -1,0 +1,37 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getCollection, render } from 'astro:content';
+import { Typography, Card, Button } from 'antd';
+
+const { Title, Text } = Typography;
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts');
+  return posts.map(post => ({
+    params: { id: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<Layout 
+  title={`${post.data.title} - My Static Blog`}
+  description={post.data.summary}
+  keywords={post.data.keywords}
+  image={post.data.image}
+  article={true}
+>
+  <Button type="link" href="/posts" style={{ paddingLeft: 0, marginBottom: '1rem' }}>
+    &larr; Back to posts
+  </Button>
+  <Card>
+    <Title>{post.data.title}</Title>
+    {post.data.date && <Text type="secondary">{new Date(post.data.date).toLocaleDateString()}</Text>}
+    <div style={{ marginTop: '2rem' }}>
+      <Content />
+    </div>
+  </Card>
+</Layout>

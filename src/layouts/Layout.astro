@@ -1,0 +1,66 @@
+---
+import '../styles/global.scss';
+import Header from '../components/Header';
+import { siteConfig } from '../config/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  keywords?: string | string[];
+  image?: string;
+  article?: boolean;
+}
+
+const { 
+  title = siteConfig.title, 
+  description = siteConfig.description, 
+  keywords = siteConfig.keywords,
+  image = siteConfig.defaultImage,
+  article = false 
+} = Astro.props;
+
+// Ensure absolute URL for social images
+const canonicalURL = new URL(Astro.url.pathname, siteConfig.url);
+const socialImageURL = new URL(image, siteConfig.url);
+const keywordsString = Array.isArray(keywords) ? keywords.join(', ') : keywords;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    
+    <!-- Primary Meta Tags -->
+    <title>{title}</title>
+    <meta name="title" content={title} />
+    <meta name="description" content={description} />
+    {keywordsString && <meta name="keywords" content={keywordsString} />}
+    <link rel="canonical" href={canonicalURL} />
+
+    <!-- Open Graph / Facebook / WhatsApp / Instagram -->
+    <!-- Recommended Image Size: 1200 x 630 pixels -->
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={socialImageURL} />
+    <meta property="og:site_name" content={siteConfig.name} />
+
+    <!-- Twitter -->
+    <!-- Recommended Image Size: 1200 x 630 pixels -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content={canonicalURL} />
+    <meta property="twitter:title" content={title} />
+    <meta property="twitter:description" content={description} />
+    <meta property="twitter:image" content={socialImageURL} />
+  </head>
+  <body>
+    <Header client:load />
+    <main style="padding: 2rem; max-width: 1200px; margin: 0 auto;">
+      <slot />
+    </main>
+  </body>
+</html>
