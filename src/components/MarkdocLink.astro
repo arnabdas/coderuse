@@ -1,0 +1,17 @@
+---
+// src/components/markdoclink.astro
+const { href, title, ...props } = Astro.props;
+
+// determine if the link is external
+const isExternal = href.startsWith('http://') || href.startsWith('https://') || href.startsWith('//');
+---
+
+<a 
+  href={href} 
+  title={title} 
+  target={isExternal ? "_blank" : undefined} 
+  rel={isExternal ? "noopener noreferrer" : undefined} 
+  {...props}
+>
+  <slot />
+</a>
