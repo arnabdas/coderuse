@@ -1,0 +1,40 @@
+---
+title: Socks proxy and shadowsocks
+date: 2017-05-24
+draft: false
+summary: >-
+  Socks proxy is a lightweight alternative for VPN. May be this statement is a
+  little overdo. But sometimes we really need a socks proxy, where VPN is really
+  not an option. Firefox (more-ly with the option for "Proxy DNS" in newer
+  versions) with socks is a great combination, when anonymous browsing is
+  required.
+categories:
+  - Anonymous
+  - Cookbook
+  - Technical
+keywords:
+  - proxy
+  - shadowsocks
+  - socks5
+---
+Socks proxy is a lightweight alternative for VPN. May be this statement is a little overdo. But sometimes we really need a socks proxy, where VPN is really not an option. Firefox (more-ly with the option for "Proxy DNS" in newer versions) with socks is a great combination, when anonymous browsing is required.
+
+There are many ways to create a socks proxy server in a vps. A full featured socks5 proxy can be created by dante, but honestly I've found its authentication a little quirky. Sometimes it didn't work at all, neither I could find out why. There are better alternatives. My personal choice is shadowsocks. It's written in many languages and has a lot of porting. Best part about shadowsocks is, you don't need any superuser privilege to run its server! And it uses a custom protocol which is very, extremely hard to block. Wait, they say GFW of china has cracked it and could identify and block shadowsocks traffic, but for all practical purpose in any other part of the world, shadowsocks works great.
+
+> Disclaimer: This post is for educational purpose only. Please respect the TOS of your provider and law of your nation. I'm not responsible for anything you do with this software.
+
+## Installing
+
+There are many ports. The original python port is no longer maintained as the author was forced to delete his repository. But there are still active community maintained version of the python port. But I prefer the `go` version, which is very actively maintained. We can get the precompiled binaries from here: https://github.com/shadowsocks/shadowsocks-go/releases
+
+Just download the release and unarchive it. Now run it with
+
+```bash
+./shadowsocks-server -p 8388 -k password -m aes-256-cfb -c config.json
+```
+
+It runs in background, you can use `supervisor` or `pm2` or `systemd` to run it as service.
+
+## The Client
+
+There are clients for almost all OS and platforms. Just configure it with your server IP, port, password and encryption. Most of the clients expose a local socks5 proxy on port 1080. You can use it in your browser, or terminal or whatever you want.

@@ -1,10 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { getCollection } from 'astro:content';
-import { Typography } from 'antd';
 import PostList from '../../components/PostList';
-
-const { Title } = Typography;
 
 const allPosts = await getCollection('posts', ({ data }) => {
   return data.draft !== true;
@@ -14,7 +11,6 @@ const allPosts = await getCollection('posts', ({ data }) => {
 allPosts.sort((a, b) => new Date(b.data.date || '').valueOf() - new Date(a.data.date || '').valueOf());
 ---
 
-<Layout title="Posts - My Static Blog">
-  <Title>All Posts</Title>
+<Layout title="Archives - CodeRuse">
   <PostList posts={allPosts} client:load />
 </Layout>

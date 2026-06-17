@@ -1,9 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { getCollection, render } from 'astro:content';
-import { Typography, Card, Button } from 'antd';
-
-const { Title, Text } = Typography;
+import { Button } from 'antd';
 
 export async function getStaticPaths() {
   const posts = await getCollection('posts');
@@ -27,11 +25,37 @@ const { Content } = await render(post);
   <Button type="link" href="/posts" style={{ paddingLeft: 0, marginBottom: '1rem' }}>
     &larr; Back to posts
   </Button>
-  <Card>
-    <Title>{post.data.title}</Title>
-    {post.data.date && <Text type="secondary">{new Date(post.data.date).toLocaleDateString()}</Text>}
-    <div style={{ marginTop: '2rem' }}>
-      <Content />
+  <article class="content">
+    <h1>{post.data.title}</h1>
+    <div style={{ color: '#999', marginBottom: '2rem', fontFamily: "'Inconsolata', monospace" }}>
+      {post.data.date ? new Date(post.data.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : ''}
     </div>
-  </Card>
+    <Content />
+    
+    <div class="post-meta" style={{ marginTop: '3rem', textAlign: 'right', fontSize: '0.85em', color: '#999', borderTop: '1px solid #eee', paddingTop: '1rem' }}>
+      {post.data.categories && post.data.categories.length > 0 && (
+        <div class="post-categories" style={{ marginBottom: '0.5em' }}>
+          <i class="fa fa-folder" style={{ marginRight: '6px' }}></i>
+          {post.data.categories.map((cat, i) => (
+            <span>
+              <a href={`/categories/${cat}`} style={{ color: '#999' }}>{cat}</a>
+              {i < post.data.categories.length - 1 ? ' > ' : ''}
+            </span>
+          ))}
+        </div>
+      )}
+      
+      {post.data.keywords && post.data.keywords.length > 0 && (
+        <div class="post-tags">
+          <i class="fa fa-tag" style={{ marginRight: '6px' }}></i>
+          {post.data.keywords.map((tag, i) => (
+            <span>
+              <a href={`/tags/${tag}`} style={{ color: '#999' }}>#{tag}</a>
+              {i < post.data.keywords.length - 1 ? ' / ' : ''}
+            </span>
+          ))}
+        </div>
+      )}
+    </div>
+  </article>
 </Layout>

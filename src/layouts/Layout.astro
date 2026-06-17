@@ -56,11 +56,27 @@ const keywordsString = Array.isArray(keywords) ? keywords.join(', ') : keywords;
     <meta property="twitter:title" content={title} />
     <meta property="twitter:description" content={description} />
     <meta property="twitter:image" content={socialImageURL} />
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
   </head>
   <body>
     <Header client:load />
-    <main style="padding: 2rem; max-width: 1200px; margin: 0 auto;">
+    <main style="padding: 2rem 1rem; max-width: 720px; margin: 0 auto; min-height: 70vh;">
       <slot />
     </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="social">
+          <a href="https://twitter.com/coderuse" target="_blank"><i class="fa fa-twitter"></i></a>
+          <a href="https://github.com/coderuse" target="_blank"><i class="fa fa-github"></i></a>
+          <a href="https://plus.google.com/+ArnabDasUIDeveloper" target="_blank"><i class="fa fa-google-plus"></i></a>
+          <a href="/rss.xml" target="_blank"><i class="fa fa-rss"></i></a>
+        </div>
+        <div class="footer-text">
+          © <a href="/" rel="nofollow">CodeRuse</a> | <a rel="license" href="http://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0</a>
+        </div>
+      </div>
+    </footer>
   </body>
 </html>

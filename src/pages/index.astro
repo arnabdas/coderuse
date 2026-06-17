@@ -1,32 +1,16 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { getEntry, render } from 'astro:content';
-import { Typography, Card } from 'antd';
+import { getCollection } from 'astro:content';
+import PostList from '../components/PostList';
 
-const { Title, Paragraph } = Typography;
+const allPosts = await getCollection('posts', ({ data }) => {
+  return data.draft !== true;
+});
 
-// fetch landing page content. It might not exist if not created yet in Keystatic.
-const landingPage = await getEntry('landing', 'index');
-const { Content } = landingPage ? await render(landingPage) : { Content: null };
+// Sort by date (assuming ISO date string)
+allPosts.sort((a, b) => new Date(b.data.date || '').valueOf() - new Date(a.data.date || '').valueOf());
 ---
 
-<Layout title="Home - My Static Blog">
-  <Card style={{ marginTop: '2rem' }}>
-    {landingPage ? (
-      <>
-        <Title>{landingPage.data.headline}</Title>
-        <Title level={3} type="secondary">{landingPage.data.subheadline}</Title>
-        <div class="content">
-          {Content ? <Content /> : null}
-        </div>
-      </>
-    ) : (
-      <>
-        <Title>Welcome to My Static Blog</Title>
-        <Paragraph>
-          This is the default landing page. Please go to the <a href="/keystatic">Admin UI</a> to create the Landing Page content.
-        </Paragraph>
-      </>
-    )}
-  </Card>
+<Layout title="CodeRuse">
+  <PostList posts={allPosts} client:load />
 </Layout>

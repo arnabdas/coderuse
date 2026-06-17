@@ -10,27 +10,35 @@ const items: MenuProps['items'] = [
     label: <a href="/">Home</a>,
   },
   {
-    key: 'posts',
-    label: <a href="/posts">Posts</a>,
+    key: 'archives',
+    label: <a href="/posts">Archives</a>,
   },
   {
-    key: 'admin',
-    label: <a href="/keystatic">Admin UI</a>,
+    key: 'galleries',
+    label: <a href="https://500px.com" target="_blank" rel="noopener noreferrer">Galleries</a>,
+  },
+  {
+    key: 'about',
+    label: <a href="/about">About</a>,
   },
 ];
 
 const Header: React.FC = () => {
+  const currentPath = typeof window !== 'undefined' ? window.location.pathname : '/';
+  let selectedKey = 'home';
+  if (currentPath.startsWith('/posts')) selectedKey = 'archives';
+  if (currentPath.startsWith('/about')) selectedKey = 'about';
+
   return (
-    <AntHeader style={{ display: 'flex', alignItems: 'center' }}>
-      <div className="demo-logo" style={{ color: 'white', marginRight: '2rem', fontWeight: 'bold' }}>
-        My Static Blog
+    <AntHeader style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', padding: '40px 20px 20px', maxWidth: '720px', margin: '0 auto', width: '100%', height: 'auto', background: 'transparent', lineHeight: 'normal' }}>
+      <div className="logo" style={{ fontSize: '28px', fontWeight: 'normal', marginBottom: '20px', paddingLeft: '1rem' }}>
+        <a href="/" style={{ color: '#4d4d4d', fontFamily: "'Open Sans', sans-serif" }}>CodeRuse</a>
       </div>
       <Menu
-        theme="dark"
         mode="horizontal"
-        defaultSelectedKeys={['home']}
+        selectedKeys={[selectedKey]}
         items={items}
-        style={{ flex: 1, minWidth: 0 }}
+        style={{ width: '100%', justifyContent: 'center', background: 'transparent', borderBottom: 'none', fontSize: '15px' }}
       />
     </AntHeader>
   );

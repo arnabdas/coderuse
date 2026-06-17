@@ -21,6 +21,10 @@ export default config({
       schema: {
         title: fields.slug({ name: { label: 'title' } }),
         summary: fields.text({ label: 'summary', multiline: true }),
+        categories: fields.array(
+          fields.text({ label: 'category' }),
+          { label: 'categories', itemLabel: props => props.value }
+        ),
         keywords: fields.array(
           fields.text({ label: 'keyword' }),
           { label: 'keywords', itemLabel: props => props.value }
